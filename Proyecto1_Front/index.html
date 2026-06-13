@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>NHL Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">NHL</div>
+            <div>
+                <h2>Hockey Stats</h2>
+                <p>Database Dashboard</p>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <button onclick="mostrarSeccion('inicio')">Inicio</button>
+            <button onclick="mostrarSeccion('equipos')">Equipos</button>
+            <button onclick="mostrarSeccion('temporadas')">Temporadas</button>
+            <button onclick="mostrarSeccion('standings')">Standings</button>
+            <button onclick="mostrarSeccion('calendario')">Calendario</button>
+            <button onclick="mostrarSeccion('predicciones')">Predicciones</button>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <section id="inicio" class="seccion activa">
+            <div class="hero">
+                <p class="etiqueta">NHL Database Project</p>
+                <h1>Panel de análisis deportivo</h1>
+                <p>Consulta equipos, temporadas, posiciones, calendario de partidos y predicciones desde MySQL.</p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <span>Equipos registrados</span>
+                    <p id="totalEquipos">0</p>
+                </div>
+                <div class="card">
+                    <span>Temporadas</span>
+                    <p id="totalTemporadas">0</p>
+                </div>
+                <div class="card">
+                    <span>Partidos</span>
+                    <p id="totalPartidos">0</p>
+                </div>
+                <div class="card">
+                    <span>Predicciones</span>
+                    <p id="totalPredicciones">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="equipos" class="seccion">
+            <div class="encabezado-seccion">
+                <div>
+                    <p class="etiqueta">Teams</p>
+                    <h1>Equipos NHL</h1>
+                </div>
+            </div>
+
+            <div class="panel filtros">
+                <button onclick="cargarEquipos()">Todos</button>
+                <button onclick="filtrarConferencia('Eastern')">Eastern</button>
+                <button onclick="filtrarConferencia('Western')">Western</button>
+            </div>
+
+            <div id="contenedorEquipos" class="grid-equipos"></div>
+        </section>
+
+        <section id="temporadas" class="seccion">
+            <div class="encabezado-seccion">
+                <div>
+                    <p class="etiqueta">Seasons</p>
+                    <h1>Temporadas</h1>
+                </div>
+            </div>
+
+            <div class="panel">
+                <label for="selectTemporadas">Selecciona una temporada:</label>
+                <select id="selectTemporadas" onchange="cargarTemporadaCompleta()">
+                    <option value="">Selecciona una temporada</option>
+                </select>
+            </div>
+
+            <div id="resumenTemporada" class="resumen-temporada"></div>
+
+            <h2>Tabla de posiciones de la temporada</h2>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead id="theadStandingsTemporada"></thead>
+                    <tbody id="tbodyStandingsTemporada"></tbody>
+                </table>
+            </div>
+
+            <h2>Partidos y playoffs</h2>
+            <div id="partidosTemporada" class="partidos-grid"></div>
+        </section>
+
+        <section id="standings" class="seccion">
+            <div class="encabezado-seccion">
+                <div>
+                    <p class="etiqueta">League standings</p>
+                    <h1>Tabla de posiciones general</h1>
+                </div>
+            </div>
+
+            <div class="tabla-contenedor">
+                <table class="tabla-profesional">
+                    <thead id="theadStandings"></thead>
+                    <tbody id="tbodyStandings"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="calendario" class="seccion">
+            <div class="encabezado-seccion">
+                <div>
+                    <p class="etiqueta">Schedule</p>
+                    <h1>Calendario de partidos</h1>
+                </div>
+            </div>
+
+            <div class="panel">
+                <label for="fechaPartido">Buscar partidos por fecha:</label>
+                <input type="date" id="fechaPartido">
+                <button onclick="buscarPartidosPorFecha()">Buscar</button>
+            </div>
+
+            <div id="resultadosFecha" class="partidos-grid"></div>
+        </section>
+
+        <section id="predicciones" class="seccion">
+            <div class="encabezado-seccion">
+                <div>
+                    <p class="etiqueta">Game predictor</p>
+                    <h1>Predicción de partido</h1>
+                </div>
+            </div>
+
+            <div class="panel prediccion-panel">
+                <div>
+                    <label for="equipoLocal">Equipo local:</label>
+                    <select id="equipoLocal"></select>
+                </div>
+
+                <div>
+                    <label for="equipoVisitante">Equipo visitante:</label>
+                    <select id="equipoVisitante"></select>
+                </div>
+
+                <button onclick="predecirPartido()">Predecir ganador</button>
+            </div>
+
+            <div id="resultadoPrediccion" class="resultado-prediccion"></div>
+
+            <h2>Predicciones guardadas</h2>
+            <div id="contenedorPredicciones" class="predicciones"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
